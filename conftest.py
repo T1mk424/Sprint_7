@@ -67,3 +67,15 @@ def create_courier_and_order(create_courier, create_order):
         courier_id = CourierAPI.get_courier_id(login, password)
     
     yield courier_id, order_id, login, password, track
+
+
+@pytest.fixture(scope='function')
+def courier_cleanup():
+    created_couriers = []
+
+    yield created_couriers
+
+    for login, password in created_couriers:
+        courier_id = CourierAPI.get_courier_id(login, password)
+        if courier_id:
+            CourierAPI.delete_courier(courier_id)
