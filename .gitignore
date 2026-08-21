@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.allure/
+
+allure-results/
+
+
+.DS_Store
+Thumbs.db
+
+venv/
+.venv/
+env/
+
+!target/allure-report/index.html
